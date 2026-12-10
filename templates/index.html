@@ -72,21 +72,21 @@
             <div>
                 <h2>Matrix A</h2>
 
-                <input type="number" name="a00" value="2" required>
-                <input type="number" name="a01" value="3" required><br>
+                <input type="number" name="a00" value="{{values.a00 if values else 2}}" min="-128" max="127" required>
+                <input type="number" name="a01" value="{{values.a01 if values else 3}}" min="-128" max="127" required><br>
 
-                <input type="number" name="a10" value="4" required>
-                <input type="number" name="a11" value="5" required>
+                <input type="number" name="a10" value="{{values.a10 if values else 4}}" min="-128" max="127" required>
+                <input type="number" name="a11" value="{{values.a11 if values else 5}}" min="-128" max="127" required>
             </div>
 
             <div>
                 <h2>Matrix B</h2>
 
-                <input type="number" name="b00" value="6" required>
-                <input type="number" name="b01" value="7" required><br>
+                <input type="number" name="b00" value="{{values.b00 if values else 6}}" min="-128" max="127" required>
+                <input type="number" name="b01" value="{{values.b01 if values else 7}}" min="-128" max="127" required><br>
 
-                <input type="number" name="b10" value="8" required>
-                <input type="number" name="b11" value="9" required>
+                <input type="number" name="b10" value="{{values.b10 if values else 8}}" min="-128" max="127" required>
+                <input type="number" name="b11" value="{{values.b11 if values else 9}}" min="-128" max="127" required>
             </div>
 
         </div>
