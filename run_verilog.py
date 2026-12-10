@@ -2,7 +2,7 @@ import subprocess
 from pathlib import Path
 
 # Main project folder (one level above website)
-PROJECT_DIR = Path(__file__).resolve().parent.parent
+PROJECT_DIR = Path(__file__).resolve().parent
 
 def run_simulation(values):
 
