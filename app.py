@@ -29,7 +29,8 @@ def calculate():
     # Display results on website
     return render_template(
         "index.html",
-        simulation=simulation
+        simulation=simulation,
+        values=values
     )
 
 
