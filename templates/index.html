@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>2x2 Systolic Array Processor</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef2f7;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            max-width: 650px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .matrices {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        input {
+            width: 60px;
+            padding: 10px;
+            margin: 5px;
+            text-align: center;
+            font-size: 18px;
+        }
+
+        button {
+            margin-top: 25px;
+            padding: 12px 35px;
+            background: #1769aa;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .results {
+            margin-top: 25px;
+            padding: 15px;
+            background: #e4f5e9;
+            border-radius: 10px;
+        }
+
+        pre {
+            white-space: pre-wrap;
+            font-size: 17px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>2×2 Systolic Array Processor</h1>
+
+    <p>Enter Matrix Values</p>
+
+    <form action="/calculate" method="POST">
+
+        <div class="matrices">
+
+            <div>
+                <h2>Matrix A</h2>
+
+                <input type="number" name="a00" value="2" required>
+                <input type="number" name="a01" value="3" required><br>
+
+                <input type="number" name="a10" value="4" required>
+                <input type="number" name="a11" value="5" required>
+            </div>
+
+            <div>
+                <h2>Matrix B</h2>
+
+                <input type="number" name="b00" value="6" required>
+                <input type="number" name="b01" value="7" required><br>
+
+                <input type="number" name="b10" value="8" required>
+                <input type="number" name="b11" value="9" required>
+            </div>
+
+        </div>
+
+        <button type="submit">Run Verilog Simulation</button>
+
+    </form>
+
+    {% if simulation %}
+
+    <div class="results">
+
+        <h2>Simulation Results</h2>
+
+        {% if simulation.error %}
+            <pre>{{ simulation.error }}</pre>
+        {% else %}
+            <pre>{{ simulation.output }}</pre>
+        {% endif %}
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
